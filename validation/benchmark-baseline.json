@@ -32,7 +32,7 @@
       "sha256": "9a71111bdb8d506461c307400d04116e4323f8c50f1a5ee4b3eb38f75ff9c978",
       "detected": true,
       "rules": [
-        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.django.security.injection.command.command-injection-os-system.command-injection-os-system"
+        "fixture.python.django.security.injection.command.command-injection-os-system.command-injection-os-system"
       ]
     },
     {
@@ -42,7 +42,7 @@
       "sha256": "f3b40a0d3a624e73b02826d7b981297f3ca338a27ea832fdfcf01537b14b2bb2",
       "detected": true,
       "rules": [
-        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
+        "fixture.python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
       ]
     },
     {
@@ -52,7 +52,7 @@
       "sha256": "931164fe60d7b951c5b778877077a1825f91d738650c568b350c648522867e15",
       "detected": true,
       "rules": [
-        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
+        "fixture.python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
       ]
     },
     {
@@ -62,7 +62,7 @@
       "sha256": "64527ab9db6dbc53bd92be84b45ddbcabc64828d6bae8df9edfd9d5349e8e5c4",
       "detected": true,
       "rules": [
-        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.django.security.injection.command.command-injection-os-system.command-injection-os-system"
+        "fixture.python.django.security.injection.command.command-injection-os-system.command-injection-os-system"
       ]
     },
     {
