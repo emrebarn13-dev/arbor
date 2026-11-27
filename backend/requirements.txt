@@ -1,0 +1,9 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+sqlalchemy>=2.0,<3
+pydantic>=2.10,<3
+reportlab>=4.0,<5
+pytest>=8,<10
+httpx>=0.28,<1
+cvss==3.6
+jsonschema>=4.23,<5

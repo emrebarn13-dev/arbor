@@ -1,0 +1,21 @@
+{
+  "folder": {
+    "status": "passed",
+    "version": "1.2.0",
+    "health": true,
+    "ui": true,
+    "javascript": true,
+    "settings": true,
+    "scans": []
+  },
+  "portable": {
+    "status": "passed",
+    "version": "1.2.0",
+    "health": true,
+    "ui": true,
+    "javascript": true,
+    "settings": true,
+    "scans": []
+  },
+  "cli_handoff_output": true
+}

@@ -1,0 +1,20 @@
+{
+  "folder": {
+    "status": "passed",
+    "version": "1.1.0",
+    "health": true,
+    "ui": true,
+    "javascript": true,
+    "settings": true,
+    "scans": []
+  },
+  "standalone": {
+    "status": "passed",
+    "version": "1.1.0",
+    "health": true,
+    "ui": true,
+    "javascript": true,
+    "settings": true,
+    "scans": []
+  }
+}

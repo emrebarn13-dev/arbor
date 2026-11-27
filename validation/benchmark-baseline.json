@@ -1,0 +1,170 @@
+{
+  "created_at": "2026-11-26T13:57:36.810904+00:00",
+  "scanner": "semgrep",
+  "scanner_version": "1.187.0",
+  "execution_status": "completed",
+  "rules_source": "https://semgrep.dev/c/p/security-audit",
+  "rules_sha256": "4783ea9467af8baeb9d38cc9537dfe60bde84f4347f200e818011761dfe27b49",
+  "rules_bytes": 450856,
+  "metrics": {
+    "CWE-78": {
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "TN": 4,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "CWE-89": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "TN": 4,
+      "precision": null,
+      "recall": 0.0
+    }
+  },
+  "cases": [
+    {
+      "path": "cwe-78_positive_1.py",
+      "cwe": "CWE-78",
+      "expected": true,
+      "sha256": "9a71111bdb8d506461c307400d04116e4323f8c50f1a5ee4b3eb38f75ff9c978",
+      "detected": true,
+      "rules": [
+        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.django.security.injection.command.command-injection-os-system.command-injection-os-system"
+      ]
+    },
+    {
+      "path": "cwe-78_positive_2.py",
+      "cwe": "CWE-78",
+      "expected": true,
+      "sha256": "f3b40a0d3a624e73b02826d7b981297f3ca338a27ea832fdfcf01537b14b2bb2",
+      "detected": true,
+      "rules": [
+        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
+      ]
+    },
+    {
+      "path": "cwe-78_positive_3.py",
+      "cwe": "CWE-78",
+      "expected": true,
+      "sha256": "931164fe60d7b951c5b778877077a1825f91d738650c568b350c648522867e15",
+      "detected": true,
+      "rules": [
+        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
+      ]
+    },
+    {
+      "path": "cwe-78_positive_4.py",
+      "cwe": "CWE-78",
+      "expected": true,
+      "sha256": "64527ab9db6dbc53bd92be84b45ddbcabc64828d6bae8df9edfd9d5349e8e5c4",
+      "detected": true,
+      "rules": [
+        "C.Users.Emre.Documents.Codex.2026-11-16.v.work.python.django.security.injection.command.command-injection-os-system.command-injection-os-system"
+      ]
+    },
+    {
+      "path": "cwe-78_negative_1.py",
+      "cwe": "CWE-78",
+      "expected": false,
+      "sha256": "3638f2a46408dcb380dd9557ea60a32259309de7b9bf3f0fbfc6e43b37e62188",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-78_negative_2.py",
+      "cwe": "CWE-78",
+      "expected": false,
+      "sha256": "cf3cf2188aefda1a97dbcbb07fdf19bc09588252001e5f2e9957396e61d45390",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-78_negative_3.py",
+      "cwe": "CWE-78",
+      "expected": false,
+      "sha256": "c27891dfe7dd8ca0af307bdb3943ef49b73ad6e5bba800e935ac18b60079ae0f",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-78_negative_4.py",
+      "cwe": "CWE-78",
+      "expected": false,
+      "sha256": "ea8d398c646f4b343c802b78cf209549e8dd08e0cc26b18134f8394f81a5deb4",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_positive_1.py",
+      "cwe": "CWE-89",
+      "expected": true,
+      "sha256": "ce66dff234afb346eebd37b3a9c6546800fa03c1c9e4f02998c5d14ec1b6e9b4",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_positive_2.py",
+      "cwe": "CWE-89",
+      "expected": true,
+      "sha256": "3b3d7fc720a3f1b177ed5f9bf41875c1823d6b986a426d139b8638f00a477206",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_positive_3.py",
+      "cwe": "CWE-89",
+      "expected": true,
+      "sha256": "957edcb958e889146b6967b233218b1190672204958c08d17d31cd8f8abdce9f",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_positive_4.py",
+      "cwe": "CWE-89",
+      "expected": true,
+      "sha256": "8ca19d54a1288a662012ac9c4634ce448b78f46b85b6bcefd14883f1179f8ea9",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_negative_1.py",
+      "cwe": "CWE-89",
+      "expected": false,
+      "sha256": "213d52e03d84cb78e75a9b821894ed9e3d7e57da0c176fc267db71ab2eb8f733",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_negative_2.py",
+      "cwe": "CWE-89",
+      "expected": false,
+      "sha256": "17cea90ca0f121953ada077a2a7f8c30a918edf60cbc8d24af10fd31cfe7303e",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_negative_3.py",
+      "cwe": "CWE-89",
+      "expected": false,
+      "sha256": "16f0e3b3ca066f22d2f163993815309018f3431b02343721a986813c64f4d3e5",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "path": "cwe-89_negative_4.py",
+      "cwe": "CWE-89",
+      "expected": false,
+      "sha256": "e4d1a6f61725693ff8478e0d45b1a4652205cd9f3ee9e04adfe62c33ab8d2b61",
+      "detected": false,
+      "rules": []
+    }
+  ],
+  "limitations": [
+    "16 synthetic Python cases across two CWEs; not a general detection accuracy estimate.",
+    "Corpus labels cover local examples only; no interprocedural, framework-wide or runtime exploitability validation.",
+    "Rules snapshot is not redistributed; reproduce using a separately retrieved snapshot with the recorded hash."
+  ]
+}

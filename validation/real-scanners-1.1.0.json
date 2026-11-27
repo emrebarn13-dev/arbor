@@ -1,0 +1,64 @@
+{
+  "sca": {
+    "tools": [
+      {
+        "name": "osv-scanner",
+        "status": "completed",
+        "started_at": "2026-11-26T14:14:22.073016+00:00",
+        "exit_code": 1,
+        "duration": 1.08
+      },
+      {
+        "name": "pip-audit",
+        "status": "completed",
+        "started_at": "2026-11-26T14:14:23.155200+00:00",
+        "exit_code": 1,
+        "duration": 0.8
+      }
+    ],
+    "observations": 30,
+    "issues": 10,
+    "correlated_issues": 10,
+    "ecosystems": [
+      "pypi"
+    ],
+    "project_dependencies_installed": false
+  },
+  "trivy": {
+    "name": "trivy",
+    "status": "completed",
+    "started_at": "2026-11-26T14:15:01.767090+00:00",
+    "exit_code": 0,
+    "duration": 46.78,
+    "observations": 12,
+    "components": 1,
+    "categories": [
+      "configuration",
+      "dependency"
+    ],
+    "project_code_executed": false
+  },
+  "semgrep": {
+    "version": "1.187.0",
+    "execution_status": "completed",
+    "metrics": {
+      "CWE-78": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "CWE-89": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    }
+  },
+  "limitations": "Generated, labelled local files only. No user repository or external network target was scanned; vulnerable packages were not installed."
+}

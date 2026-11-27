@@ -1,0 +1,15 @@
+# Security model
+
+Arbor is a single-user local application. Operate it only against repositories you are authorized to inspect.
+
+
+- SQLite defaults to `backend/data/arbor.db`. Set `ARBOR_DATA_DIR` before startup to use another directory. Database records include absolute local paths. Protect the directory with OS permissions; encryption and multiuser authentication are not implemented.
+- No Arbor telemetry, remote upload, LLM calls, or AI credentials. External scanner network behavior is disclosed before scanning. There is no OS network sandbox.
+- API host/origin checks and a custom mutation header protect against ordinary cross-origin browser requests. Local processes and browser extensions with local access are trusted. Do not reverse proxy the API publicly. The app is intended for a single trusted user on loopback.
+- Scanner commands use argument arrays with no shell. Processes have bounded output and per-scanner timeout (10–3600 seconds), and can be cancelled. Arbor terminates the direct scanner process; external helper grandchildren are not guaranteed to be terminated on every OS. Use an OS sandbox for untrusted repositories/tools.
+- Discovery rejects network shares and filesystem roots and skips symlinks/vendor output. Third-party scanners apply their own ignore/symlink rules. Arbor does not provide filesystem confinement; select only directories and scanner configurations you trust.
+- Safe secret finding records contain detector/file/line metadata and `[REDACTED]`. Trivy/Gitleaks secret values and snippets never enter storage. A generic defensive redactor also covers known credential forms. Arbitrary source text and unknown credential formats cannot be perfectly identified; treat scanner-authored prose and local reports as sensitive. No raw source snippets are retained as finding evidence.
+- Source observation keys include scanner/rule/advisory/component/path/fingerprint-or-line, plus dependency ecosystem and version. Dependency issues correlate only when ecosystem, normalized package name, installed version, manifest path and an advisory alias agree. Sources and conflicts remain visible. Review metadata is separate from immutable scan evidence. Legacy source reviews migrate conservatively; conflicting decisions reopen the issue. A provider fingerprint can retain identity across line movement; otherwise moves/renames can appear new.
+- Comparisons label missing findings **absent** only when all previous source scanners completed in the later run; otherwise they are **unverified**. Neither proves a fix. Semantic rename detection is not implemented.
+- Project removal archives metadata; scan history is retained. There is no irreversible deletion endpoint.
+- Priority is a deterministic policy score, not CVSS: critical 90, high 70, medium 45, low 20, info 5, unknown 0. Potential secrets require review with a minimum priority of 70. Fix availability and confidence are explanatory factors and do not change technical severity. Valid CVSS 3.0/3.1/4.0 vectors are calculated with the pinned `cvss` library; vectors and source attribution are preserved. Exposure/reachability are not established.

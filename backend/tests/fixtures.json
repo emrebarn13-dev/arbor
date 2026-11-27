@@ -1,0 +1,8 @@
+{
+ "_notice":"TEST DATA ONLY. Minimal synthetic records matching documented real scanner JSON formats. Never used as application results.",
+ "semgrep":{"results":[{"check_id":"python.test.rule","path":"app.py","start":{"line":4},"end":{"line":5},"extra":{"message":"Unsafe operation","severity":"ERROR","metadata":{"confidence":"HIGH","references":["https://semgrep.dev/"]}}}]},
+ "gitleaks":[{"RuleID":"test-credential","File":"config.env","StartLine":3,"EndLine":3,"Secret":"fixture-only-sensitive-value","Match":"TOKEN=fixture-only-sensitive-value"}],
+ "osv-scanner":{"results":[{"source":{"path":"package-lock.json"},"packages":[{"package":{"name":"test-package","version":"1.0.0","ecosystem":"npm"},"vulnerabilities":[{"id":"TEST-ADVISORY-1","summary":"Test advisory","database_specific":{"severity":"HIGH"},"affected":[{"ranges":[{"events":[{"introduced":"0"},{"fixed":"2.0.0"}]}]}],"references":[{"url":"https://osv.dev/"}]}]}]}]},
+ "trivy":{"Results":[{"Target":"Dockerfile","Vulnerabilities":[{"VulnerabilityID":"TEST-ADVISORY-2","PkgName":"test-package","Severity":"HIGH","InstalledVersion":"1.0","FixedVersion":"2.0"}],"Misconfigurations":[{"ID":"TEST-CONFIG-1","Title":"Test configuration","Severity":"LOW","Resolution":"Review test setting"}],"Secrets":[{"RuleID":"test-secret","Severity":"CRITICAL","StartLine":5,"Match":"fixture-only-sensitive-value"}]}]},
+ "pip-audit":{"dependencies":[{"name":"test-package","version":"1.0","vulns":[{"id":"TEST-ADVISORY-3","fix_versions":["2.0"]}]}]}
+}

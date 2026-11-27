@@ -1,0 +1,8 @@
+{
+  "isolated_installer": true,
+  "production_app_id_untouched": true,
+  "installed_smoke": true,
+  "uninstall": true,
+  "data_preserved": true,
+  "shortcuts_tested": false
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1.2.0",
+  "frozen_handoff_export": true,
+  "whole_scan_issues": 23,
+  "single_selection": true,
+  "unknown_selection_404": true,
+  "snapshot_only": true,
+  "no_ai_api": true
+}

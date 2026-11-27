@@ -1,0 +1,17 @@
+{
+  "version": "1.3.0",
+  "english_exports": [
+    "json",
+    "csv",
+    "markdown",
+    "pdf",
+    "sarif",
+    "cyclonedx",
+    "handoff"
+  ],
+  "pdf_text_verified": true,
+  "native_saved_report_matches_api": true,
+  "issues": 23,
+  "copy_success_visible": true,
+  "user_data_modified": false
+}

@@ -1,0 +1,41 @@
+{
+  "frozen_service": "1.1.0",
+  "scanners": [
+    {
+      "name": "semgrep",
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "osv-scanner",
+      "status": "completed",
+      "exit_code": 1
+    },
+    {
+      "name": "gitleaks",
+      "status": "completed",
+      "exit_code": 10
+    },
+    {
+      "name": "trivy",
+      "status": "completed",
+      "exit_code": 0
+    },
+    {
+      "name": "pip-audit",
+      "status": "completed",
+      "exit_code": 1
+    }
+  ],
+  "observations": 53,
+  "issues": 23,
+  "correlated_issues": 10,
+  "cvss_issues": 10,
+  "schema_validation": [
+    "SARIF 2.1.0",
+    "CycloneDX 1.6"
+  ],
+  "project_code_executed": false,
+  "project_dependencies_installed": false,
+  "external_target_scanned": false
+}

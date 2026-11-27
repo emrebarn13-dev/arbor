@@ -1,0 +1,22 @@
+{
+  "cli_clean": "completed",
+  "cli_blocked": "completed",
+  "cli_missing": "failed",
+  "cli_active_exception": 0,
+  "cli_expired_exception": 1,
+  "health": "1.1.0",
+  "static_ui": true,
+  "real_gitleaks_scan": true,
+  "review_reason_enforced": true,
+  "review_audit": true,
+  "exports": [
+    "json",
+    "csv",
+    "markdown",
+    "pdf",
+    "sarif",
+    "cyclonedx"
+  ],
+  "secret_redaction": true,
+  "api_url": "http://127.0.0.1:63444"
+}

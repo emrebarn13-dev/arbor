@@ -1,0 +1,22 @@
+{
+  "folder": {
+    "status": "passed",
+    "version": "1.3.0",
+    "windowed": true,
+    "external_browser_launched": false,
+    "webview": true,
+    "english_ui": true,
+    "service_url": "http://127.0.0.1:52995",
+    "service_stopped_after_window_close": true
+  },
+  "portable": {
+    "status": "passed",
+    "version": "1.3.0",
+    "windowed": true,
+    "external_browser_launched": false,
+    "webview": true,
+    "english_ui": true,
+    "service_url": "http://127.0.0.1:59145",
+    "service_stopped_after_window_close": true
+  }
+}

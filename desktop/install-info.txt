@@ -1,0 +1,11 @@
+Arbor v1.3.0 - Windows x64
+
+Arbor runs in its own resizable desktop window. It uses the Microsoft Edge WebView2 Runtime to display the local workspace; no browser tab is opened for the application. Clicking an external advisory reference can open your default browser.
+
+Python and Node.js do not need to be installed. This setup installs the Microsoft WebView2 Runtime only if it is missing. Internet access is needed for that runtime installation and for scanner downloads/advisory updates.
+
+The interface, installer and Arbor-generated reports use English. Project names, source evidence and user-entered review notes are preserved as recorded.
+
+Scan results remain in %LOCALAPPDATA%\Arbor\data. No Arbor telemetry or automatic cloud/AI upload is enabled. Scanners are installed separately using Settings; scan authorization and network acknowledgements remain required.
+
+Uninstalling preserves scan data. This build is not digitally signed.

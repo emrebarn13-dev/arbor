@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+.next/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-*
+.env*
+data/
+*.log
+*.tsbuildinfo
+.desktop-build/
+release/
+out/

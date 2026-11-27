@@ -1,0 +1,61 @@
+{
+  "osv-scanner": {
+    "version": "2.7.1",
+    "url": "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_windows_amd64.exe",
+    "sha256": "7121dcf420aefbbf89a7f0050c4d3094e079ff93afd334dfc96f16b02ec85800",
+    "filename": "osv-scanner_windows_amd64.exe",
+    "kind": "exe",
+    "executable": "osv-scanner.exe"
+  },
+  "gitleaks": {
+    "version": "8.30.1",
+    "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip",
+    "sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e",
+    "filename": "gitleaks_8.30.1_windows_x64.zip",
+    "kind": "zip",
+    "executable": "gitleaks.exe"
+  },
+  "trivy": {
+    "version": "0.76.2",
+    "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_windows-64bit.zip",
+    "sha256": "691f737a7e5566a673c3a74dab9160552ec32101e953b659e5c77443d16dddb6",
+    "filename": "trivy_0.76.2_windows-64bit.zip",
+    "kind": "zip",
+    "executable": "trivy.exe"
+  },
+  "semgrep": {
+    "version": "1.187.0",
+    "url": "https://files.pythonhosted.org/packages/10/23/dcc485fa556ba8d225764d5d0766019d5ecade7647058ca7c2a1ddffa3b3/semgrep-1.187.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-win_amd64.whl",
+    "sha256": "fc28bd9430e042299aab11315839732fca10786acae34b9f2c9cc6ad3b0dda0a",
+    "filename": "semgrep-1.187.0-cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314-none-win_amd64.whl",
+    "kind": "wheel"
+  },
+  "pip-audit": {
+    "version": "2.10.1",
+    "url": "https://files.pythonhosted.org/packages/a3/a7/b0c504148114047bd1bc9d97447453c6850ca176bb2f3c0038835994e8b7/pip_audit-2.10.1-py3-none-any.whl",
+    "sha256": "99ef3f600a317c1945f1e89e227ef26e1c2d618429b8bd3fa6f4f7c440c4611a",
+    "filename": "pip_audit-2.10.1-py3-none-any.whl",
+    "kind": "wheel"
+  },
+  "pip": {
+    "version": "26.3",
+    "url": "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl",
+    "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "filename": "pip-26.3-py3-none-any.whl",
+    "kind": "wheel"
+  },
+  "python": {
+    "version": "3.13.17",
+    "url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip",
+    "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38",
+    "filename": "python-3.13.17-embed-amd64.zip",
+    "kind": "zip"
+  },
+  "python_stdlib": {
+    "version": "3.13.17",
+    "url": "https://www.python.org/ftp/python/3.13.17/Python-3.13.17.tgz",
+    "sha256": "9cb057caa588f122577a5054a22531cd9c23ab6706f1a19bc95a55380a895177",
+    "filename": "Python-3.13.17.tgz",
+    "kind": "tar.gz"
+  }
+}

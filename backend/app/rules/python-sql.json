@@ -1,0 +1,31 @@
+{
+  "rules": [{
+    "id": "arbor.python.request-to-sql-query.v1",
+    "languages": ["python"],
+    "mode": "taint",
+    "message": "Request data reaches the SQL query argument of execute(). Use a constant query and bound parameters. Review the database API and input flow before confirming exploitability.",
+    "severity": "ERROR",
+    "metadata": {
+      "category": "security",
+      "cwe": ["CWE-89: SQL Injection"],
+      "impact": "HIGH",
+      "confidence": "MEDIUM",
+      "likelihood": "MEDIUM",
+      "technology": ["python", "django", "flask"],
+      "references": ["https://docs.python.org/3/library/sqlite3.html#sqlite3-placeholders"],
+      "remediation": "Pass untrusted values separately through the database driver's parameter binding API. Do not concatenate or format them into query text.",
+      "arbor_rule_version": "1",
+      "limitations": "Intraprocedural syntactic request and execute patterns; database type, sanitizers, reachability and runtime exploitability are not established."
+    },
+    "pattern-sources": [{"pattern-either": [
+      {"pattern": "request.GET[...]"}, {"pattern": "request.GET.get(...)"},
+      {"pattern": "request.POST[...]"}, {"pattern": "request.POST.get(...)"},
+      {"pattern": "request.args[...]"}, {"pattern": "request.args.get(...)"},
+      {"pattern": "request.form[...]"}, {"pattern": "request.form.get(...)"}
+    ]}],
+    "pattern-sinks": [{"patterns": [
+      {"pattern": "$CURSOR.execute($QUERY, ...)"},
+      {"focus-metavariable": "$QUERY"}
+    ]}]
+  }]
+}
