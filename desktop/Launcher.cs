@@ -14,8 +14,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Arbor")]
 [assembly: AssemblyProduct("Arbor")]
 [assembly: AssemblyCompany("Arbor")]
-[assembly: AssemblyVersion("1.3.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
 
 sealed class LocalService : IDisposable {
     public string Url, Instance = Guid.NewGuid().ToString("N"), DataRoot;
@@ -85,10 +85,10 @@ static class Program {
                 try {
                     service.Start();
                     string health=service.Request("/api/health"),html=service.Request("/"),settings=service.Request("/api/settings"),scans=service.Request("/api/scans");
-                    if(!html.Contains("Arbor") || !health.Contains("1.3.0") || !settings.Contains("scanners")) throw new Exception("Health/UI/settings check failed");
+                    if(!html.Contains("Arbor") || !health.Contains("1.4.0") || !settings.Contains("scanners")) throw new Exception("Health/UI/settings check failed");
                     var asset=Regex.Match(html,"src=\"([^\"]+\\.js[^\"]*)\"");
                     if(!asset.Success || service.Request(asset.Groups[1].Value.Replace("&amp;","&")).Length<10) throw new Exception("Bundled JavaScript check failed");
-                    File.WriteAllText(Path.Combine(dataRoot,"validation.json"),"{\"status\":\"passed\",\"version\":\"1.3.0\",\"health\":true,\"ui\":true,\"javascript\":true,\"settings\":true,\"scans\":"+scans+"}");
+                    File.WriteAllText(Path.Combine(dataRoot,"validation.json"),"{\"status\":\"passed\",\"version\":\"1.4.0\",\"health\":true,\"ui\":true,\"javascript\":true,\"settings\":true,\"scans\":"+scans+"}");
                     return 0;
                 } catch(Exception ex) {File.WriteAllText(Path.Combine(dataRoot,"validation-error.txt"),ex.ToString());return 1;}
             }

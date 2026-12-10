@@ -35,7 +35,7 @@ def sarif(project,scan):
             item['suppressions']=[{'kind':'external','status':'accepted','justification':f.get('review',{}).get('reason') or 'Legacy manual review; reason unavailable'}]
         results.append(item)
     invocation={'executionSuccessful':scan.get('status')=='completed','toolExecutionNotifications':[{'level':'error','message':{'text':t['name']+': '+t['status']+'; '+t.get('error','Coverage incomplete')}} for t in scan['tools'] if t['status']!='completed']}
-    run={'tool':{'driver':{'name':'Arbor','semanticVersion':'1.3.0','rules':list(rules.values())}},'results':results,'invocations':[invocation],
+    run={'tool':{'driver':{'name':'Arbor','semanticVersion':'1.4.0','rules':list(rules.values())}},'results':results,'invocations':[invocation],
          'properties':{'project':project['name'],'scanId':scan['id'],'scanStatus':scan['status'],'limitations':['Unknown importance is not clean coverage.','Manual resolved status is not proof of a verified fix.']}}
     return redact({'version':'2.1.0','$schema':SARIF_SCHEMA,'runs':[run]})
 

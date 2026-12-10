@@ -1,0 +1,18 @@
+{
+  "version": "1.4.0",
+  "frozen_parser_imports": true,
+  "python_and_typescript_edges": true,
+  "git_history": true,
+  "snapshot_persisted": true,
+  "project_code_not_executed": true,
+  "files": 4,
+  "resolved_edges": 2,
+  "user_data_untouched": true,
+  "ui_graph": true,
+  "ui_import_evidence": true,
+  "ui_priority_table": true,
+  "ui_score_explanation": true,
+  "ui_refresh": true,
+  "browser_json_download_verified": true,
+  "native_controls_automated": false
+}

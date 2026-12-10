@@ -29,7 +29,7 @@ async def lifespan(app):
     for t in tasks: t.cancel()
     await asyncio.gather(*tasks,return_exceptions=True)
 
-app = FastAPI(title='Arbor',version='1.3.0',lifespan=lifespan)
+app = FastAPI(title='Arbor',version='1.4.0',lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1','localhost','testserver'])
 
 @app.middleware('http')
@@ -67,7 +67,7 @@ class ReviewInput(BaseModel):
     expires_at: str | None = None
 
 @app.get('/api/health')
-def health(): return {'product':'Arbor','status':'ok','version':'1.3.0','instance':os.environ.get('ARBOR_INSTANCE_ID')}
+def health(): return {'product':'Arbor','status':'ok','version':'1.4.0','instance':os.environ.get('ARBOR_INSTANCE_ID')}
 
 @app.get('/api/settings')
 def settings(): return {'scanners':availability(),'storage':str(storage.DATA),'telemetry':False,'ai_configured':False,'dast_available':False,'timeout_default':300}
@@ -179,3 +179,49 @@ def export(id: str, format: Literal['json','csv','markdown','pdf','sarif','cyclo
 
 @app.get('/api/audit')
 def audit(project_id: str):return sorted([r for r in storage.all_records('audit') if r['project_id']==project_id],key=lambda r:r['created_at'],reverse=True)
+
+
+class ArchitectureInput(BaseModel):
+    days: Literal[30, 90, 365] = 90
+
+
+# One bounded architecture job at a time; separate from historical scanner records.
+from threading import Lock
+architecture_lock = Lock()
+
+
+@app.get('/api/projects/{id}/architecture')
+def get_architecture(id: str):
+    require(id, 'project')
+    return storage.get('architecture:' + id, 'architecture')
+
+
+@app.post('/api/projects/{id}/architecture')
+def analyze_architecture(id: str, body: ArchitectureInput):
+    from .architecture import analyze
+    project = require(id, 'project')
+    if project.get('archived'):
+        raise HTTPException(409, 'Project is archived')
+    try:
+        root = local_path(project['path'])
+    except (OSError, ValueError):
+        raise HTTPException(422, 'Project directory is no longer accessible')
+    if not architecture_lock.acquire(blocking=False):
+        raise HTTPException(409, 'Another architecture analysis is running')
+    try:
+        result = redact(analyze(root, body.days))
+        result.update(id='architecture:' + id, project_id=id)
+        return storage.save('architecture', result)
+    finally:
+        architecture_lock.release()
+
+
+@app.get('/api/projects/{id}/architecture/export')
+def export_architecture(id: str):
+    import json
+    require(id, 'project')
+    snapshot = storage.get('architecture:' + id, 'architecture')
+    if snapshot is None:
+        raise HTTPException(404, 'Run an architecture analysis first')
+    return Response(json.dumps(snapshot, indent=2), media_type='application/json',
+                    headers={'Content-Disposition': 'attachment; filename="arbor-architecture.json"'})

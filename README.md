@@ -4,7 +4,11 @@
 
 Arbor brings static analysis, dependency vulnerabilities, secret detection and configuration findings into a Windows desktop workspace. It preserves scanner evidence, connects findings to their reported file locations, and produces remediation reports for developers and coding assistants.
 
-Version **1.3.0** · Windows x64 · English interface and reports
+Version **1.4.0** · Windows x64 · English interface and reports
+
+## Architecture and maintenance
+
+The Architecture workspace maps static Python and JavaScript/TypeScript imports with file/line evidence. Maintenance priorities combine explainable file-level decision points, incoming/outgoing links and optional local Git change frequency. Git is optional; missing and shallow history are disclosed. Analysis runs locally without executing project code and exports a saved JSON snapshot. See [architecture scope and scoring](ARCHITECTURE.md).
 
 ## Capabilities
 
@@ -24,9 +28,9 @@ Use one of the versioned distribution artifacts:
 
 | Artifact | Use |
 | --- | --- |
-| `Arbor-Setup-1.3.0-x64.exe` | Per-user installation with an English setup wizard |
-| `Arbor-1.3.0-x64.exe` | Standalone portable launcher |
-| `Arbor-1.3.0-x64-Portable.zip` | Extractable application folder, including CLI entry point |
+| `Arbor-Setup-1.4.0-x64.exe` | Per-user installation with an English setup wizard |
+| `Arbor-1.4.0-x64.exe` | Standalone portable launcher |
+| `Arbor-1.4.0-x64-Portable.zip` | Extractable application folder, including CLI entry point |
 
 **Requirements:** Windows 10 version 1809 or later / Windows 11, x64, .NET Framework 4.8 and Microsoft WebView2 Runtime. Setup installs WebView2 through the official Microsoft bootstrapper when missing; this requires internet access. Python and Node.js are not required for packaged installations. Release executables are currently unsigned.
 

@@ -1,4 +1,4 @@
-# v1.3.0 coverage and limits
+# v1.4.0 coverage and limits
 
 The desktop host uses same-origin WebView2 navigation with host objects and web messages disabled. External references open only on user action. This does not create a multi-user security boundary.
 
@@ -22,3 +22,7 @@ This is a single-user local security analysis workbench. Schema validation is fo
 OWASP ASVS includes requirements that need application design review, authorization/session testing and runtime verification. Arbor's static/dependency/secret/configuration findings can support those activities, but cannot establish that an application meets ASVS. Ghidra integration remains deferred.
 
 Benchmark provenance and per-case outcomes are under `validation/`; the runner is `backend/benchmarks/run.py`. Upstream Semgrep registry rules are fetched by the scanner and are not bundled in this release. The supplementary Arbor SQL rule is included under `backend/app/rules/` and follows intraprocedural request-to-query patterns; developers must review database APIs, sanitization and reachability.
+
+## Architecture scope
+
+Static module import resolution and maintenance indicators are described in [ARCHITECTURE.md](ARCHITECTURE.md). They are distinct from the existing security evidence graph and scan snapshots. Unresolved imports, parse failures, analysis limits and missing/shallow Git history are disclosed. Maintenance scores are policy heuristics, not standardized complexity, defect probability or vulnerability severity.

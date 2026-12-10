@@ -1,3 +1,19 @@
+# v1.4.0 architecture and maintenance validation
+
+- Full backend suite: 98 tests passed. After changing JSON export to a same-origin download endpoint, all 8 architecture tests passed again. Existing tests were unchanged.
+- TypeScript and Next.js Webpack static production build passed. Python 3.11 build environment was recreated after the previous bundled runtime was removed; exact tested versions are recorded in the desktop lockfile.
+- Fixtures cover Python relative imports, JS/TS/TSX parsing, aliases, re-exports, emitted-JS-to-TS resolution, computed imports, malformed configuration, syntax errors, size limits and root escape prevention. Inspected fixture code raises if executed; it was not executed.
+- Real local Git fixture: changed-commit counts, shallow clone disclosure and parent repository rejection passed. No remote repository was fetched for analysis.
+- Frozen service: bundled Python/TypeScript parsers resolved both expected edges across four fixture files, used local Git history, saved and reloaded the snapshot, and returned identical JSON export content.
+- Arbor self-analysis: 65 parsed source files, 64 resolved local import observations, zero parser errors. Local history was unavailable for that checkout, correctly producing structural-only indicators.
+- UI QA against the frozen service verified map edges, import line evidence, maintenance table, score explanations, refresh and downloaded JSON contents. Native window content/version was observed, but automated control input was unavailable while the QA window was minimized; interactions were tested through the same bundled interface in a browser.
+- Real WebView2 folder and portable smoke checks passed: version 1.4.0, English interface, no application browser launch and owned-service shutdown after window close. Final repackaging adds license/documentation only; application behavior is unchanged.
+- Installer compiled. Per-user installation flow is unchanged and was not repeated for this release. Existing installation and user scan data were not modified. Generated fixture databases and logs are excluded from distribution.
+
+Static imports are not a runtime call graph. Maintenance priority is an explainable heuristic and is not a security severity, standardized cyclomatic complexity measure or defect probability. See ARCHITECTURE.md for supported resolution and coverage limits.
+
+---
+
 # v1.3.0 English desktop validation
 
 - Backend: 90 tests passed; TypeScript/Next.js Webpack production build and frozen packaging passed.

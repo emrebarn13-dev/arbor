@@ -15,7 +15,7 @@ mark(draw,21,27,2.7,'#ffffff')
 draw.text((22,145),'arbor.',font=ImageFont.truetype(str(font_path),31),fill='white')
 for i,line in enumerate(['APPLICATION','SECURITY','INTELLIGENCE']):
     draw.text((23,205+i*18),line,font=ImageFont.truetype(str(font_path),10),fill='#f5d6d7')
-draw.text((23,282),'VERSION 1.3.0',font=ImageFont.truetype(str(font_path),9),fill='white')
+draw.text((23,282),'VERSION 1.4.0',font=ImageFont.truetype(str(font_path),9),fill='white')
 wizard.save(root/'wizard.bmp')
 small=Image.new('RGB',(55,55),'white');mark(ImageDraw.Draw(small),1,1,1.35,'#c42b31');small.save(root/'wizard-small.bmp')
 print('Created original Arbor icon and installer artwork.')
