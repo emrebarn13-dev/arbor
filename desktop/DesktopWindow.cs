@@ -120,7 +120,7 @@ sealed class ArborWindow : Form {
             for(int attempt=0;attempt<100&&!closing;attempt++) {
                 string result=await view.CoreWebView2.ExecuteScriptAsync("document.title.includes('Arbor') && document.body.innerText.includes('Local backend connected') && document.body.innerText.includes('Security overview') && document.documentElement.lang === 'en'");
                 if(result=="true") {
-                    File.WriteAllText(Path.Combine(service.DataRoot,"desktop-validation.json"),"{\"status\":\"passed\",\"version\":\"1.4.0\",\"windowed\":true,\"external_browser_launched\":false,\"webview\":true,\"english_ui\":true,\"service_url\":\""+service.Url+"\"}");
+                    File.WriteAllText(Path.Combine(service.DataRoot,"desktop-validation.json"),"{\"status\":\"passed\",\"version\":\"1.5.0\",\"windowed\":true,\"external_browser_launched\":false,\"webview\":true,\"english_ui\":true,\"service_url\":\""+service.Url+"\"}");
                     Close();return;
                 }
                 await Task.Delay(200);

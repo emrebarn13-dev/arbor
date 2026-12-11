@@ -1,0 +1,16 @@
+{
+  "version": "1.5.0",
+  "backend_tests_passed": 107,
+  "frontend_build": "passed",
+  "frozen_new_scanners": {
+    "completed": 5,
+    "reliability_issues": 7,
+    "gate_exit_code": 1
+  },
+  "folder_webview_smoke": "passed",
+  "portable_webview_smoke": "passed",
+  "clean_scan_history": true,
+  "payload_user_db_or_logs": false,
+  "installer_compilation": "passed",
+  "installer_install_uninstall_repeated": false
+}

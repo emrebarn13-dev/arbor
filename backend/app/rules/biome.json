@@ -1,0 +1,43 @@
+{
+  "root": true,
+  "vcs": {
+    "enabled": false
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.git",
+      "!**/dist",
+      "!**/build",
+      "!**/vendor"
+    ]
+  },
+  "formatter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": false,
+      "correctness": {
+        "noUnreachable": "error",
+        "noUndeclaredVariables": "error",
+        "noUnreachableSuper": "error",
+        "noUnsafeFinally": "error",
+        "noSetterReturn": "error",
+        "noConstAssign": "error",
+        "noInvalidConstructorSuper": "error"
+      },
+      "suspicious": {
+        "noDuplicateCase": "error",
+        "noDuplicateParameters": "error",
+        "noUnsafeNegation": "error",
+        "noCompareNegZero": "error"
+      }
+    }
+  }
+}

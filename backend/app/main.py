@@ -29,7 +29,7 @@ async def lifespan(app):
     for t in tasks: t.cancel()
     await asyncio.gather(*tasks,return_exceptions=True)
 
-app = FastAPI(title='Arbor',version='1.4.0',lifespan=lifespan)
+app = FastAPI(title='Arbor',version='1.5.0',lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1','localhost','testserver'])
 
 @app.middleware('http')
@@ -56,7 +56,7 @@ class ProjectInput(BaseModel):
 
 class ScanInput(BaseModel):
     project_id: str
-    scanners: list[Literal['semgrep','osv-scanner','gitleaks','trivy','pip-audit']] = Field(min_length=1,max_length=5)
+    scanners: list[Literal['semgrep','osv-scanner','gitleaks','trivy','pip-audit','ruff','biome','pmd','cppcheck','shellcheck']] = Field(min_length=1,max_length=10)
     authorized: bool
     network_acknowledged: bool
     timeout: int = Field(default=300,ge=10,le=3600)
@@ -67,7 +67,7 @@ class ReviewInput(BaseModel):
     expires_at: str | None = None
 
 @app.get('/api/health')
-def health(): return {'product':'Arbor','status':'ok','version':'1.4.0','instance':os.environ.get('ARBOR_INSTANCE_ID')}
+def health(): return {'product':'Arbor','status':'ok','version':'1.5.0','instance':os.environ.get('ARBOR_INSTANCE_ID')}
 
 @app.get('/api/settings')
 def settings(): return {'scanners':availability(),'storage':str(storage.DATA),'telemetry':False,'ai_configured':False,'dast_available':False,'timeout_default':300}
@@ -75,11 +75,11 @@ def settings(): return {'scanners':availability(),'storage':str(storage.DATA),'t
 @app.post('/api/scanners/install-missing')
 async def install_missing_scanners():
     try:
-        return {t['name']:tool_installer.start(t['name']) for t in availability() if not t['available']}
+        return {t['name']:tool_installer.start(t['name']) for t in availability() if not t['available'] and t['installation']['supported']}
     except tool_installer.InstallError as e:raise HTTPException(422,str(e))
 
 @app.post('/api/scanners/{name}/install')
-async def install_scanner(name: Literal['semgrep','osv-scanner','gitleaks','trivy','pip-audit']):
+async def install_scanner(name: Literal['semgrep','osv-scanner','gitleaks','trivy','pip-audit','ruff','biome','pmd','cppcheck','shellcheck']):
     if next(t for t in availability() if t['name']==name)['available']:
         return {'status':'completed','message':'Scanner is already available'}
     try:return tool_installer.start(name)

@@ -4,7 +4,7 @@ from pathlib import Path
 
 SKIP = {'.git','node_modules','.venv','venv','.next','dist','build','__pycache__','vendor','target'}
 MANIFESTS = {'package.json','package-lock.json','pnpm-lock.yaml','yarn.lock','requirements.txt','pyproject.toml','poetry.lock','Pipfile.lock','pom.xml','build.gradle','go.mod','go.sum','Cargo.toml','Cargo.lock','packages.lock.json'}
-LANG = {'.py':'Python','.ts':'TypeScript','.tsx':'TypeScript','.js':'JavaScript','.jsx':'JavaScript','.java':'Java','.cs':'C#','.go':'Go','.rs':'Rust','.rb':'Ruby','.php':'PHP'}
+LANG = {'.c':'C','.h':'C/C++','.cpp':'C++','.hpp':'C++','.cc':'C++','.sh':'Shell','.bash':'Shell','.ksh':'Shell','.kt':'Kotlin','.py':'Python','.ts':'TypeScript','.tsx':'TypeScript','.js':'JavaScript','.jsx':'JavaScript','.java':'Java','.cs':'C#','.go':'Go','.rs':'Rust','.rb':'Ruby','.php':'PHP'}
 
 def local_path(value):
     # Network shares and device paths are outside the local scan boundary.

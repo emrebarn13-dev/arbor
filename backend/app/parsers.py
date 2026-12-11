@@ -28,7 +28,64 @@ def ecosystem(value):return {'pip':'pypi','pypi':'pypi','python':'pypi','npm':'n
 def parse(name,doc):
     out=[]
     def add(**kw):out.append(normalize(name,**kw))
-    if name=='semgrep':
+    if name=='pmd':
+        if not isinstance(doc,dict) or not isinstance(doc.get('files'),list):raise ValueError('Scanner PMD returned an invalid report')
+        if doc.get('processingErrors') or doc.get('configurationErrors'):raise ValueError('Scanner PMD reported incomplete analysis')
+        for file in doc['files']:
+            for r in file['violations']:
+                add(title=r['description'][:160],description=r['description'],category='reliability',rule_id=r['rule'],
+                    original_severity=str(r.get('priority')),file_path=file['filename'],line_start=r['beginline'],line_end=r['endline'],
+                    evidence={'rule':r['rule'],'ruleset':r.get('ruleset'),'analysis':'Static Java diagnostic; not a confirmed runtime failure'},
+                    remediation='Review the Java expression and intended behavior, apply a minimal correction, and add a regression test. No project build or full classpath type analysis was performed.',
+                    references=[r['externalInfoUrl']] if r.get('externalInfoUrl') else [])
+    elif name=='shellcheck':
+        if not isinstance(doc,list):raise ValueError('Scanner ShellCheck returned an invalid report')
+        for r in doc:
+            add(title=r['message'][:160],description=r['message'],category='reliability',rule_id='SC'+str(r['code']),
+                original_severity=r['level'],file_path=r['file'],line_start=r['line'],line_end=r['endLine'],
+                evidence={'rule':'SC'+str(r['code']),'analysis':'Static shell diagnostic; script was not executed'},
+                remediation='Review quoting, expansion and control flow against the intended shell. Apply a minimal correction and test in an isolated environment. External sourced files were not followed.',
+                references=['https://www.shellcheck.net/wiki/SC'+str(r['code'])])
+    elif name=='cppcheck':
+        import xml.etree.ElementTree as ET
+        if '<!DOCTYPE' in doc or '<!ENTITY' in doc:raise ValueError('Scanner Cppcheck returned unsafe XML')
+        try:report=ET.fromstring(doc)
+        except ET.ParseError:raise ValueError('Scanner Cppcheck returned malformed XML') from None
+        if report.tag!='results' or report.find('errors') is None:raise ValueError('Scanner Cppcheck returned an invalid report')
+        for r in report.findall('errors/error'):
+            if r.get('id') in {'internalError','cppcheckError'}:raise ValueError('Scanner Cppcheck reported incomplete analysis')
+            if r.get('severity') not in {'error','warning','portability'}:continue
+            loc=r.find('location')
+            add(title=(r.get('msg') or r.attrib['id'])[:160],description=r.get('verbose') or r.get('msg'),category='reliability',rule_id=r.attrib['id'],
+                original_severity=r.get('severity'),file_path=loc.get('file') if loc is not None else None,
+                line_start=int(loc.get('line','0')) or None if loc is not None else None,
+                evidence={'rule':r.attrib['id'],'analysis':'Static C/C++ diagnostic; no build configuration was imported'},
+                remediation='Verify the reported C/C++ behavior against the actual compiler, macros and include paths. Correct the issue and add a regression test. Missing build context may affect accuracy.',
+                references=['https://cppcheck.sourceforge.io/manual.html'])
+    elif name=='ruff':
+        if not isinstance(doc,list):raise ValueError('Scanner Ruff returned an invalid report')
+        for r in doc:
+            code=r['code']
+            add(title=r['message'][:160],description=r['message'],category='reliability',rule_id=code,
+                rule_level='warning',original_severity='warning',file_path=r['filename'],
+                line_start=r['location']['row'],line_end=r['end_location']['row'],
+                evidence={'rule':code,'analysis':'Static correctness diagnostic; not a confirmed runtime failure'},
+                remediation='Inspect the reported Python expression and rule documentation. Apply a minimal correction and add a regression test. Arbor does not apply automatic fixes.',
+                references=['https://docs.astral.sh/ruff/rules/'])
+    elif name=='biome':
+        if not isinstance(doc,dict) or not isinstance(doc.get('diagnostics'),list):raise ValueError('Scanner Biome returned an invalid report')
+        if doc.get('summary',{}).get('diagnosticsNotPrinted',0):raise ValueError('Scanner Biome report was truncated')
+        for r in doc['diagnostics']:
+            code=r['category']
+            if not code.startswith(('lint/','parse')):raise ValueError('Scanner Biome reported an operational diagnostic')
+            loc=r.get('location') or {};start=loc.get('start') or {};end=loc.get('end') or {}
+            add(title=r['message'][:160],description=r['message'],category='reliability',rule_id=code,
+                original_severity=r.get('severity'),rule_level=r.get('severity'),file_path=loc.get('path'),
+                line_start=start.get('line'),line_end=end.get('line'),
+                evidence={'rule':code,'analysis':'Static correctness diagnostic; not a confirmed runtime failure'},
+                remediation='Inspect the JavaScript/TypeScript expression and rule documentation. Verify intended behavior with a regression test. This analysis is not a full TypeScript type check.',
+                references=['https://biomejs.dev/linter/rules/'])
+    elif name=='semgrep':
         for r in doc['results']:
             x=r['extra'];m=x.get('metadata') or {};fingerprint=x.get('fingerprint')
             add(title=x.get('message',r['check_id']).split('. ',1)[0][:160],description=x.get('message'),category='sast',severity=m.get('impact') or x.get('severity'),original_severity=x.get('severity'),rule_level=x.get('severity'),confidence=m.get('confidence'),rule_id=r['check_id'],file_path=r['path'],line_start=r['start']['line'],line_end=r['end']['line'],cwes=strings(m.get('cwe')),cvss=vectors(m.get('cvss'),'semgrep metadata'),scanner_fingerprint=hashlib.sha256(fingerprint.encode()).hexdigest() if isinstance(fingerprint,str) else None,dataflow=locations(x.get('dataflow_trace')),evidence={'rule':r['check_id'],'location':r['path'],'line':r['start']['line'],'impact':m.get('impact'),'likelihood':m.get('likelihood')},remediation=m.get('remediation'),references=strings(m.get('references')))

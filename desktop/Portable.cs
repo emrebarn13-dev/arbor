@@ -9,8 +9,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Arbor Portable")]
 [assembly: AssemblyProduct("Arbor")]
 [assembly: AssemblyCompany("Arbor")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyFileVersion("1.5.0.0")]
 static class Portable {
     static string ExtendedPath(string value) {
         if(value.StartsWith(@"\\?\"))return value;
@@ -31,7 +31,7 @@ static class Portable {
                 string hash;
                 using(var sha=SHA256.Create()) hash=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").Substring(0,16);
                 stream.Position=0;
-                string runtime=Path.Combine(dataRoot,"runtime","1.4.0-"+hash);
+                string runtime=Path.Combine(dataRoot,"runtime","1.5.0-"+hash);
                 using(var mutex=new Mutex(false,"Local\\Arbor-Unpack-"+hash)) {
                     mutex.WaitOne();
                     try {

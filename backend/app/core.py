@@ -77,6 +77,11 @@ def normalize(scanner, **data):
     f.priority = {'critical':90,'high':70,'medium':45,'low':20,'info':5,'unknown':0}[f.severity]
     f.needs_triage=f.severity=='unknown'
     f.priority_factors = [f'Policy severity: {f.severity} ({f.severity_basis})']
+    if f.category=='reliability':
+        # Linter error/warning levels describe diagnostics, not security impact.
+        f.severity='unknown';f.severity_basis='not assessed: code reliability diagnostic, not security severity'
+        f.needs_triage=True;f.priority=30
+        f.priority_factors=['Arbor reliability-review-v1: static correctness diagnostic requires review (priority 30); runtime impact is not confirmed']
     if f.fixed_version:
         f.priority_factors.append('Fix available; does not change technical severity')
     if f.confidence:f.priority_factors.append('Scanner confidence: '+f.confidence)

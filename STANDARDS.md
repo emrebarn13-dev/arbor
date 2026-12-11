@@ -1,4 +1,4 @@
-# v1.4.0 coverage and limits
+# v1.5.0 coverage and limits
 
 The desktop host uses same-origin WebView2 navigation with host objects and web messages disabled. External references open only on user action. This does not create a multi-user security boundary.
 

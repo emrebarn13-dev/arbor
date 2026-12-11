@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="Arbor Java reliability" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0">
+<description>Selected error-prone rules, without project plugins or builds.</description>
+<rule ref="category/java/errorprone.xml/BrokenNullCheck"/>
+<rule ref="category/java/errorprone.xml/ReturnFromFinallyBlock"/>
+<rule ref="category/java/errorprone.xml/EqualsNull"/>
+<rule ref="category/java/errorprone.xml/ComparisonWithNaN"/>
+<rule ref="category/java/errorprone.xml/IdempotentOperations"/>
+<rule ref="category/java/errorprone.xml/MisplacedNullCheck"/>
+</ruleset>

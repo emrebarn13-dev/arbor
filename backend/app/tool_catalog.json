@@ -57,5 +57,42 @@
     "sha256": "9cb057caa588f122577a5054a22531cd9c23ab6706f1a19bc95a55380a895177",
     "filename": "Python-3.13.17.tgz",
     "kind": "tar.gz"
+  },
+  "ruff": {
+    "version": "0.17.7",
+    "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-pc-windows-msvc.zip",
+    "sha256": "e19951c2aaa3df1a94259d2f56e02e3e7eeffa4d275c094b559d1adf9dd0d7a1",
+    "filename": "ruff-x86_64-pc-windows-msvc.zip",
+    "kind": "zip",
+    "executable": "ruff.exe"
+  },
+  "biome": {
+    "version": "2.6.10",
+    "url": "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-win32-x64.exe",
+    "sha256": "446814a3b7984c30b6dd97691ce5be77656f1971ca682d3d8c367d0ea09a95ff",
+    "filename": "biome-win32-x64.exe",
+    "kind": "exe",
+    "executable": "biome.exe"
+  },
+  "pmd": {
+    "version": "7.30.0",
+    "url": "https://github.com/pmd/pmd/releases/download/pmd_releases/7.30.0/pmd-dist-7.30.0-bin.zip",
+    "sha256": "14fbf34dbcb51e895e27c33898cd6d7e9d028b1cc22ae23a5e8b100f7538446e",
+    "filename": "pmd-dist-7.30.0-bin.zip",
+    "kind": "zip"
+  },
+  "shellcheck": {
+    "version": "0.12.0",
+    "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip",
+    "sha256": "42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507",
+    "filename": "shellcheck-v0.12.0.zip",
+    "kind": "zip"
+  },
+  "cppcheck": {
+    "version": "2.22.0",
+    "kind": "manual",
+    "url": "https://github.com/danmar/cppcheck/releases/download/2.22.0/cppcheck-2.22.0-x64-Setup.msi",
+    "sha256": "3929162bab7e71d1b9b18708ec054fb0188bfc8ea1660979ed95837f5a9f547b",
+    "filename": "cppcheck-2.22.0-x64-Setup.msi"
   }
 }

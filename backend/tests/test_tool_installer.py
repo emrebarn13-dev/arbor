@@ -80,7 +80,7 @@ def test_install_requests_require_local_origin_and_fixed_name(monkeypatch):
 def test_install_missing_only_queues_missing(monkeypatch):
     started=[]
     monkeypatch.setattr(installer,'start',lambda name:started.append(name) or {'status':'queued'})
-    monkeypatch.setattr('app.main.availability',lambda:[{'name':'gitleaks','available':False},{'name':'semgrep','available':True}])
+    monkeypatch.setattr('app.main.availability',lambda:[{'name':'gitleaks','available':False,'installation':{'supported':True}},{'name':'semgrep','available':True,'installation':{'supported':True}},{'name':'cppcheck','available':False,'installation':{'supported':False}}])
     with TestClient(app) as client:
         assert client.post('/api/scanners/install-missing',headers={'X-Arbor-Client':'local'}).status_code==200
     assert started==['gitleaks']

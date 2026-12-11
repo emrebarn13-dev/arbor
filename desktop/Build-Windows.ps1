@@ -36,7 +36,7 @@ Copy-Item -LiteralPath (Join-Path $repoRoot 'LICENSE') -Destination $payload
 Copy-Item -LiteralPath (Join-Path $repoRoot 'ARCHITECTURE.md') -Destination $payload
 & $InnoCompiler "/DPayload=$payload" "/DReleaseOutput=$OutputDirectory" (Join-Path $PSScriptRoot 'installer.iss');Check-Exit
 $embedded=Join-Path $buildRoot 'payload.zip'
-& $Python (Join-Path $PSScriptRoot 'package_payload.py') $payload $embedded (Join-Path $OutputDirectory 'Arbor-1.4.0-x64-Portable.zip');Check-Exit
+& $Python (Join-Path $PSScriptRoot 'package_payload.py') $payload $embedded (Join-Path $OutputDirectory 'Arbor-1.5.0-x64-Portable.zip');Check-Exit
 $frameworkDirectory=Split-Path $compiler
-& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/out:$(Join-Path $OutputDirectory 'Arbor-1.4.0-x64.exe')" "/win32icon:$(Join-Path $PSScriptRoot 'Arbor.ico')" /reference:System.Windows.Forms.dll "/reference:$(Join-Path $frameworkDirectory 'System.IO.Compression.dll')" "/reference:$(Join-Path $frameworkDirectory 'System.IO.Compression.FileSystem.dll')" "/resource:$embedded,Arbor.Payload.zip" (Join-Path $PSScriptRoot 'Portable.cs');Check-Exit
+& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/out:$(Join-Path $OutputDirectory 'Arbor-1.5.0-x64.exe')" "/win32icon:$(Join-Path $PSScriptRoot 'Arbor.ico')" /reference:System.Windows.Forms.dll "/reference:$(Join-Path $frameworkDirectory 'System.IO.Compression.dll')" "/reference:$(Join-Path $frameworkDirectory 'System.IO.Compression.FileSystem.dll')" "/resource:$embedded,Arbor.Payload.zip" (Join-Path $PSScriptRoot 'Portable.cs');Check-Exit
 Get-ChildItem $OutputDirectory -File | Where-Object {$_.Extension -in '.exe','.zip'} | Get-FileHash -Algorithm SHA256

@@ -4,7 +4,7 @@ import shutil
 import sys
 payload=Path(sys.argv[1]);source=Path(sys.argv[2])
 notice=payload/'ThirdPartyNotices';notice.mkdir(parents=True,exist_ok=True)
-summary=['Arbor 1.4.0 third-party components','Python runtime, Python libraries, and bundled frontend libraries are distributed under their respective licenses.','No external security scanner binaries are included.','']
+summary=['Arbor 1.5.0 third-party components','Python runtime, Python libraries, and bundled frontend libraries are distributed under their respective licenses.','No external security scanner binaries are included.','']
 for dist in metadata.distributions():
     name=dist.metadata.get('Name','unknown');version=dist.version
     target=notice/('python-'+name);target.mkdir(exist_ok=True)

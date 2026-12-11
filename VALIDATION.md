@@ -102,3 +102,28 @@ The application does not ship seeded findings. Parser fixtures are test-only syn
 - Inno Setup Turkish silent install into an isolated workspace directory: exit 0. Installed application's smoke check: exit 0. Uninstall: exit 0; test database outside the application directory remained intact. Final installation log had no exception or shortcut-permission error.
 - Default Start Menu/Desktop shortcut placement was not tested because test installation used /NOICONS.
 - No clean virtual-machine or different-Windows-version certification was performed. Artifacts are unsigned. External scanner executable validation gaps documented above still apply.
+
+## Unreleased code reliability integrations — 2026-12-11
+
+- Backend: 103 tests passed, including real Ruff 0.17.7 and Biome 2.6.10 subprocess runs against intentionally faulty Python and TypeScript fixtures. Existing security adapters and Git-history checks remain covered.
+- Correctness fixtures detected Python F821/B006 and TypeScript undeclared-variable/unreachable-code diagnostics. Tests verify project linter policies cannot disable Arbor's policy and source files are unchanged.
+- Frontend: production Next.js build and TypeScript validation passed.
+- Managed installation: official release assets downloaded and matched pinned SHA-256 digests. Both tools installed into a separate test tools directory through the actual extraction/publication/version-check path using the verified cached assets. Normal HTTPS download behavior uses the existing installer.
+- Validation does not establish comprehensive bug detection or full type checking. No new EXE or GitHub Release was published for these source changes.
+
+## Unreleased language expansion — 2026-12-11
+
+- 107 backend tests passed with real Ruff, Biome, PMD, ShellCheck and Cppcheck paths enabled; Next.js production build and TypeScript checks passed.
+- Actual subprocess fixtures detected Java `EqualsNull`, shell `SC2086` and C++ `nullPointer`, with correct relative source paths and lines. Fixtures were unchanged after scanning.
+- PMD and ShellCheck official ZIP downloads matched publisher GitHub SHA-256 digests. Real managed-install extraction, version checks and publication passed using those verified cached archives. PMD ran with installed Java 8.
+- Cppcheck official MSI matched its publisher digest and was administratively extracted into a separate test directory, without installing it system-wide. Its executable was used for the real C++ fixture. Product installation remains manual-only.
+- Tests cover new source discovery, excluded dependency files, unmatched source scope, malformed XML, XML declarations/entities, PMD processing failures and manual-only tool exclusion from bulk installation.
+- No new EXE, Git push or release publication was performed for these source changes. Desktop interactive UI was not manually exercised in this update.
+
+## Arbor 1.5.0 release validation — 2026-12-11
+
+- 107 backend tests passed after the version update. Production Next.js export, TypeScript checks, PyInstaller service, C# launchers, Inno Setup installer and portable archive builds completed.
+- Frozen service CLI ran Ruff, Biome, PMD, Cppcheck and ShellCheck against isolated fixtures: all five tools completed, producing seven reliability issues. JSON, SARIF, CycloneDX and developer handoff reports were written. Exit code 1 correctly reflects the default untriaged-findings policy, not execution failure.
+- Real WebView2 desktop smoke checks passed for the folder application and standalone portable EXE. Backend/static JavaScript/settings checks passed. A fresh isolated workspace returned an empty scan history.
+- Payload and portable ZIP inspection found no user databases, scan logs or managed tool receipts; new Biome and PMD policy files are bundled. External scanners and Java remain separate installations.
+- Installer compilation passed; the unchanged installation/uninstallation flow was not repeated. Binaries are unsigned.

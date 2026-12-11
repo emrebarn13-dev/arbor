@@ -35,9 +35,9 @@ async def run_tool(name, root, timeout):
             stdout, stderr = await asyncio.gather(bounded(proc.stdout), bounded(proc.stderr))
             await proc.wait()
         status['exit_code'] = proc.returncode
-        accepted = {'gitleaks':{0,10},'osv-scanner':{0,1},'pip-audit':{0,1},'semgrep':{0,1},'trivy':{0}}[name]
+        accepted = {'gitleaks':{0,10},'osv-scanner':{0,1},'pip-audit':{0,1},'semgrep':{0,1},'trivy':{0},'ruff':{0,1},'biome':{0,1},'pmd':{0,4},'cppcheck':{0,10},'shellcheck':{0,1}}[name]
         if proc.returncode not in accepted: raise ValueError('Scanner exited unsuccessfully. Raw output was withheld because it may contain source or credentials. Check scanner compatibility and installation.')
-        doc = json.loads(stdout)
+        doc = stderr.decode('utf-8') if name=='cppcheck' else json.loads(stdout)
         if name == 'semgrep' and doc.get('errors'): raise ValueError('Semgrep reported scan errors; this scanner result is incomplete')
         findings = parse(name,doc)
         components=scanner_components(name,doc)
@@ -45,6 +45,7 @@ async def run_tool(name, root, timeout):
             path = f.get('file_path')
             if path:
                 p = Path(path)
+                if name=='biome' and not p.is_absolute():p=storage.DATA/p
                 try:
                     f['file_path'] = (p if p.is_absolute() else root/p).resolve().relative_to(root).as_posix()
                 except ValueError:

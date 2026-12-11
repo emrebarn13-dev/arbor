@@ -20,7 +20,7 @@ from .processes import spawn
 CATALOG=json.loads(Path(__file__).with_name('tool_catalog.json').read_text(encoding='utf-8'))
 TOOLS_DIR=DATA/'tools'
 PYTHON_MODULES={'semgrep':'semgrep.console_scripts.entrypoint','pip-audit':'pip_audit'}
-NAMES=('semgrep','osv-scanner','gitleaks','trivy','pip-audit')
+NAMES=('semgrep','osv-scanner','gitleaks','trivy','pip-audit','ruff','biome','pmd','cppcheck','shellcheck')
 JOBS={}
 TASKS={}
 GATE=asyncio.Lock()
@@ -34,13 +34,16 @@ def managed_prefix(name):
     root=TOOLS_DIR/name/'current'
     receipt=root/'arbor-install.json'
     if name not in NAMES or not receipt.is_file():return None
+    if name=='pmd':
+        java=shutil.which('java')
+        return [java,'-cp',str(root/'lib'/'*'),'net.sourceforge.pmd.cli.PmdCli'] if java and (root/'lib').is_dir() else None
     executable=root/('python.exe' if name in PYTHON_MODULES else name+'.exe')
     if not executable.is_file():return None
     return [str(executable),'-I','-m',PYTHON_MODULES[name]] if name in PYTHON_MODULES else [str(executable)]
 
 def info(name):
     job=JOBS.get(name,{'status':'idle','progress':0})
-    return {'supported':supported(),'version':CATALOG[name]['version'],'source':'PyPI + python.org' if name in PYTHON_MODULES else 'Official GitHub release','destination':str(TOOLS_DIR/name),**job}
+    return {'supported':supported() and name!='cppcheck','version':CATALOG[name]['version'],'source':'PyPI + python.org' if name in PYTHON_MODULES else 'Official distribution (manual)' if name=='cppcheck' else 'Official GitHub release','destination':str(TOOLS_DIR/name),**job}
 
 class InstallError(Exception):pass
 
@@ -162,9 +165,27 @@ async def install(name):
                 if entry['kind']=='zip':
                     update(name,'extracting',80,'Extracting verified official release')
                     await asyncio.to_thread(extract,archive,stage);archive.unlink()
+                    if name=='pmd':
+                        lib=next(stage.glob('*/lib'),None)
+                        if lib is None:raise InstallError('Official PMD archive has no library directory.')
+                        shutil.move(str(lib),str(stage/'lib'))
+                    if name=='shellcheck':
+                        candidates=list(stage.rglob('shellcheck.exe'))
+                        if len(candidates)!=1:raise InstallError('Official ShellCheck archive has an unexpected layout.')
+                        if candidates[0]!=stage/'shellcheck.exe':shutil.move(str(candidates[0]),str(stage/'shellcheck.exe'))
+                    if name=='ruff':
+                        # Official Ruff archives contain a platform subdirectory.
+                        candidates=list(stage.rglob('ruff.exe'))
+                        if len(candidates)!=1:raise InstallError('Official archive has an unexpected executable layout.')
+                        if candidates[0]!=stage/'ruff.exe':shutil.move(str(candidates[0]),str(stage/'ruff.exe'))
                 elif archive.name!=name+'.exe':archive.rename(stage/(name+'.exe'))
-                if not (stage/(name+'.exe')).is_file():raise InstallError('Official archive does not contain the expected executable.')
-                prefix=[str(stage/(name+'.exe'))]
+                if name=='pmd':
+                    java=shutil.which('java')
+                    if not java:raise InstallError('PMD requires Java on PATH. Install a supported Java runtime and retry.')
+                    prefix=[java,'-cp',str(stage/'lib'/'*'),'net.sourceforge.pmd.cli.PmdCli']
+                else:
+                    if not (stage/(name+'.exe')).is_file():raise InstallError('Official archive does not contain the expected executable.')
+                    prefix=[str(stage/(name+'.exe'))]
             update(name,'checking',95,'Checking the installed executable')
             await process(prefix+['--version'],stage,90)
             current=parent/'current'
@@ -197,6 +218,7 @@ async def install(name):
         TASKS.pop(name,None)
 
 def start(name):
+    if name=='cppcheck':raise InstallError('Install Cppcheck from its official distribution and add it to PATH; automatic MSI installation is not supported.')
     if not supported():raise InstallError('One-click installation currently supports Windows x64 only.')
     if name in TASKS:return info(name)
     update(name,'queued',0,'Waiting to install from official sources')
